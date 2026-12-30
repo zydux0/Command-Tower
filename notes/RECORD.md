@@ -40,7 +40,13 @@
 - User setup checklist: Xcode installed · repo cloned (GitHub Desktop / git clone) · **Command-Tower repo ROOT opened as Obsidian vault** (corrected from notes/ — Obsidian Git plugin needs .git inside the vault; notes/ as vault makes it silently do nothing) · Obsidian Git plugin: pull-on-open ON, push/commit manual. Plugin needs desktop git; iOS fussy — desktop-only sync acceptable.
 - DONE: vault ready — Home.md dashboard (wikilinks to SPEC/SCREEN-FLOW/BACKLOG/RECORD) + Obsidian workspace .gitignore pushed (4d026d7). Vault = repo root (see checklist).
 - DONE: full sync pipeline confirmed working user-side (test #2, ddde2b8). User's rhythm: if GitHub Desktop asks for a summary → local uncommitted edits exist → commit (one-liner), push, then pull; otherwise fetch/pull freely.
-- Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
+- Open design items (from SPEC): commander damage + poison — v1 or v1.5?; ELO design (in active discussion, see below).
+- ELO design discussion (2026-12-30, user + ace + hailey):
+  - Bracket picker at match start (1–5, Dec-14 WotC names: Battlecruiser/Clash/High-Power/Unlimited, cEDH=5); defaults from commander's last entry, overridable.
+  - Classic expected-score math covers "upset = big gain" for free.
+  - Ace's proposal: bracket SEEDS starting ELO (~100/step, B1=850…B5=1250) instead of special-case logic; pod size scales K (4p=1.0, ~0.85/step away, 2p≈0.7).
+  - Hailey sim (30 rounds, 8 decks): seeds wash OUT and beyond — strong B4s converged ~1300, weak B1 ~714; steady-state spread far exceeds 100/step because seeds understate real bracket gaps. Either accept drift or seed wider. Also flagged: mixed pods bleed low-bracket decks' points (zero-sum), which fights the user's "don't punish players for pod makeup" goal — open question.
+  - Open: player ELO bracket-seeded or clean 1000 (ace leans clean); seed width; low-bracket point bleed.
 - Repo now canonical for the record: notes/RECORD.md. Hailey keeps a parallel copy (record.md) and ace flags any edits.
 
 ## Decisions Log
