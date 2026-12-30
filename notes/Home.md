@@ -9,6 +9,7 @@ The dashboard for the Commander life tracker + auto match-logger project.
 - [[SCREEN-FLOW]] — the six screens and their flows
 - [[BACKLOG]] — parked ideas; nothing enters the build until a real game night asked for it
 - [[RECORD]] — the running project record & decisions log (Hailey, canonical)
+- [[DOGFOOD]] — live notes from real game nights; the source for the next sprint
 
 ## How we work
 - **Spike → dogfood → harden → iterate.** Design lives in these notes; the code is the repo.
