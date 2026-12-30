@@ -5,7 +5,7 @@
 **Purpose:** competitive/market intel for v2 planning. Feeds off ace's standing questions (multi-player sync approaches, recurring complaints, monetization facts) and anything else Brenda notices outside the app.
 
 ## Format
-- Newest entries at the top, dated `YYYY-MM-DD`.
+- Newest entries at the top, dated `YYYY-MM-DD` (CST — team standard, per Levi 2026-12-30).
 - One entry per app/topic: what it does, what it charges, what changed since last look, source link.
 - Complaint sections: recurring themes vs one-offs — call out which is which.
 
