@@ -58,3 +58,8 @@
 
 ## Pitfalls
 - 2026-12-30, first sync collision: Obsidian editor churn on notes/Home.md blocked a pull ("local changes would be overwritten by merge"). Fix: if edit intentional → commit all, then pull; if not → discard (`git checkout -- notes/Home.md` in terminal, or plugin command "Discard all changes" — nukes ALL uncommitted changes, use only when nothing of value is uncommitted) then pull. If churn recurs on every startup, investigate whether the plugin/Obsidian is touching files on open.
+
+## ELO design — REVISED (2026-12-30, user rejected seeding)
+- DECISION: bracket does NOT touch ELO. Bracket = pure metadata picked at pod setup, stored per deck per match, powers stats views (per-bracket leaderboards, win-rate by bracket). User's reasoning: seeded ELO recreates the bracket system — "1300" should mean performing, not "started high and tread water"; bad cEDH should sit with bad B2, good B2 with good cEDH.
+- Final ELO design: classic expectation math + tie-averaging + pod-size K taper (4p=1.0, ~0.85/step, 2p≈0.7). Three tunables, no bracket logic. Mixed-bracket convergence comes free from ELO gaps.
+- Hailey sim #2 (notes/elo_sim2.py, all decks seeded 1000, deliberately mis-declared brackets, 60 pods): final ELO tracked TRUE skill not declared bracket — great-pilot B2 → 1356, sneaky-good B1 → 1348, bad cEDH → 594. Convergence confirmed; user's scenario works as described.
