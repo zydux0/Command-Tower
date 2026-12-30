@@ -1,8 +1,6 @@
 # 🏰 Command Tower — Home
 
 > Unofficial fan project — not affiliated with Wizards of the Coast.
->
-> *Sync test #2 — ace can read your repo state; full pipeline confirmed. This line self-destructs after your confirmation.*
 
 The dashboard for the Commander life tracker + auto match-logger project.
 
