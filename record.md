@@ -82,3 +82,8 @@
 - Tests/CommandTowerTests.swift: 11 tests pinning contested decisions (place math, tie-group lock, revive, KO, sweep, taper damping, pair-keying, player accumulation, bracket-neutrality).
 - STATUS: all authored, NONE executed — mac still the first runtime. First mac session order: Cmd+U (tests, green diamonds) BEFORE Cmd+R (app). SETUP.md has new step 5 for the test bundle.
 - Pre-mac work queue: CLEAR. User confirmed v1 scope = baseline parity with existing life/stat trackers; accounts/groups/cloud firmly v2.
+
+## UI direction (2026-12-30)
+- User inspiration: app "Lotus" (clean, friendly tracker UI) — principles only, no pixel-stealing. Ace wrote notes/UI-DESIGN.md (4a7c613, linked from Home): dark-by-default, per-card visual identity via dimmed commander art + color-identity stripe (free from Scryfall), ONE primary action per card with secondary actions behind gestures (future: swipe-to-reveal KO). Confirmation ceremony lives only in the claim flow.
+- Deliberately rejected (companion-app sprawl): dice, coins, high-rolls, planechase, monarch, card search, 10-player grids. Differentiator = claim flow + stats, not feature count.
+- Scoped as POST-dogfood polish pass; ugly UI stays until dogfood per spike→dogfood→harden discipline.
