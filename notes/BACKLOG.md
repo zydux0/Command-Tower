@@ -3,6 +3,7 @@
 Every feature idea gets a line here while excited; nothing enters the build until it's survived contact with the core loop (a real game night). Gating question: "did someone actually ask for this at a table?"
 
 ## v1.5 candidates
+- [ ] Data export/backup (JSON store lives on ONE shared phone — single point of failure for months of history; a manual export/share or auto-backup before cloud sync exists)
 - [ ] Commander damage tracking
 - [ ] Poison counters
 - [ ] "Repeat last pod" quick-start (cheap + high value — may sneak into v1)
