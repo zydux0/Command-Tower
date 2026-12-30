@@ -30,7 +30,7 @@
 - IN PROGRESS: spike (ace) — pure-Swift data model (player/match/placement + derived ELO), downed/claim state machine, ugly tracker screen. Hardcoded where Scryfall would slow it down. Expected in repo within ~a day.
 - Constraint: ace's container is linux, no Xcode — cannot compile/run iOS code. User is the build-and-run loop from day one; first session = open project, hit run, report breakage. Expect first-run friction (device trust prompts).
 - User: create empty GitHub repo (no README), then either connect github via connectors or hand ace a PAT ("repo" scope).
-  - DONE (partial): repo created — https://github.com/zydux0/Command-Tower.git (verified exists and empty). Authorization pending: GitHub device flow code issued to user; once entered, ace pushes notes/ + subsequent code there.
+  - DONE: repo live at https://github.com/zydux0/Command-Tower — first push complete (notes/ + record history), ace authorized and pushes as he goes. User should clone it (GitHub Desktop or `git clone`) and open the folder as Obsidian vault.
 - User: install Xcode.
 - Obsidian: default plan is notes/ folder as the vault (clone repo, open folder in Obsidian, git handles sync); pending user confirmation or a shared personal vault location.
 - Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
