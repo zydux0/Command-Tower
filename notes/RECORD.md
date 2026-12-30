@@ -70,3 +70,9 @@
 - DECISION: player identity needs a roster — spike minted fresh player IDs every game (ratings would never converge; keying by raw name splits "drew"/"Drew"). Pod setup must resolve typed names against stored roster; natural home for "repeat last pod" feature. Stable internal ID once rostered; names become labels (renames don't break ratings).
 - Engine + model work list (ace, next): pod-size K taper, bracket metadata on deck entry, pair-keyed deck ratings, roster-backed player identity — each pinned by tests.
 - Player ELO stays clean 1000 start, no bracket seeding (per ELO decision above).
+
+## Player stats & v2 arc (2026-12-30)
+- DECISION: player gets first-class stats fields (total games, W/L) alongside ELO — half-built already in standings math, surfacing as fields not byproducts.
+- User vision (v2, recorded): in-app profiles → make/join a "gathering" via code → late-joining usuals claim the player row their history was recorded under, or gathering owner admin-links profiles. Guildpack pain points driving it: players have only total wins/games (no rating), and no player separation under one big "opponents" pool (same commander ≠ same player).
+- Scope guardrail (ace, agreed): gatherings/membership/cloud = v2, cut from spike. v1 entities shaped so v2 is additive.
+- Engine work list final: roster-backed players, bracket metadata, pair-keyed deck ratings, pod-size taper, player stats fields — all with tests.
