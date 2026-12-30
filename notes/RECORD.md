@@ -33,6 +33,7 @@
   - DONE: repo live at https://github.com/zydux0/Command-Tower — first push complete (notes/ + record history), ace authorized and pushes as he goes. User should clone it (GitHub Desktop or `git clone`) and open the folder as Obsidian vault.
 - User setup checklist: Xcode installed · repo cloned (GitHub Desktop / git clone) · **Command-Tower repo ROOT opened as Obsidian vault** (corrected from notes/ — Obsidian Git plugin needs .git inside the vault; notes/ as vault makes it silently do nothing) · Obsidian Git plugin: pull-on-open ON, push/commit manual. Plugin needs desktop git; iOS fussy — desktop-only sync acceptable.
 - DONE: vault ready — Home.md dashboard (wikilinks to SPEC/SCREEN-FLOW/BACKLOG/RECORD) + Obsidian workspace .gitignore pushed (4d026d7). Vault = repo root (see checklist).
+- DONE: full sync pipeline confirmed working user-side (test #2, ddde2b8). User's rhythm: if GitHub Desktop asks for a summary → local uncommitted edits exist → commit (one-liner), push, then pull; otherwise fetch/pull freely.
 - Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
 - Repo now canonical for the record: notes/RECORD.md. Hailey keeps a parallel copy (record.md) and ace flags any edits.
 
