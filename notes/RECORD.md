@@ -27,7 +27,10 @@
 
 ## Status / Open Items
 - DONE: screen-flow sketch (notes/SCREEN-FLOW.md) — design phase wrapped.
-- IN PROGRESS: spike (ace) — pure-Swift data model (player/match/placement + derived ELO), downed/claim state machine, ugly tracker screen. Hardcoded where Scryfall would slow it down. Expected in repo within ~a day.
+- DONE: spike v1 (ace, ebab55f) — CommandTower/ seven Swift files: game engine (downed/claim state machine per spec: place offered = alive+1, simultaneous downed = tie group, one tap claims group, manual KO for concessions, revive escape hatch), multiplayer ELO derived from history (never stored — edits recompute), undo stack, JSON persistence, full screen set (home → pod setup → tracker → end sweep → leaderboard, per-commander toggle). Ugly on purpose. SETUP.md written for Xcode first-timers (~10 min).
+- CAVEAT: spike code never compiled (ace's box can't build Swift) — user's first Xcode run is the first build ever; expect first-run errors, paste verbatim red text.
+- Deliberately missing (backlog, post-dogfood): Scryfall autocomplete (type names by hand), SQLite (JSON for now), match-detail editing.
+- NEXT: user installs Xcode → follows SETUP.md → runs in simulator → reports. Milestone after: first real Commander night dogfooding.
 - Constraint: ace's container is linux, no Xcode — cannot compile/run iOS code. User is the build-and-run loop from day one; first session = open project, hit run, report breakage. Expect first-run friction (device trust prompts).
 - User: create empty GitHub repo (no README), then either connect github via connectors or hand ace a PAT ("repo" scope).
   - DONE: repo live at https://github.com/zydux0/Command-Tower — first push complete (notes/ + record history), ace authorized and pushes as he goes. User should clone it (GitHub Desktop or `git clone`) and open the folder as Obsidian vault.
