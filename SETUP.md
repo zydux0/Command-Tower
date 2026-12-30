@@ -14,6 +14,7 @@ One-time, ~10 minutes:
    - **File → Add Files to "CommandTower"…** → select every `.swift` file from this repo's `CommandTower/` folder → make sure "Add to target: CommandTower" is checked → Add.
 4. **Product → Run** (▶, or Cmd+R) — it opens the Simulator and boots the app.
    - To run on your real iPhone: plug it in, set it as the run destination, and let Xcode walk you through "Trust this device" (first time only, mildly annoying, we all survive it).
+5. **Add the test suite:** File → New → Target → iOS → **Unit Testing Bundle**, name it `CommandTowerTests`. Xcode creates a stub test file — delete it, then File → Add Files → add `Tests/CommandTowerTests.swift` from the repo (target: CommandTowerTests). **Run tests with Cmd+U** — green diamonds mean the claim/tie/ELO logic matches SPEC.md.
 
 ## What you should see
 - Home: **New Game** / **Leaderboard**

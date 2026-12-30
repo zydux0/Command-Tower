@@ -1,10 +1,14 @@
 // Player.swift — domain types. Pure, no UI.
 import Foundation
 
+/// A table entry: a stable roster-backed identity (id + name) plus the deck
+/// they're playing this match (commander + bracket). `id` comes from the roster
+/// and NEVER changes for the same person across matches — ratings depend on it.
 struct Player: Identifiable, Codable, Equatable, Hashable {
     var id: UUID = UUID()
     var name: String
     var commander: String
+    var bracket: Int = 3   // 1–5, Wizards Dec 2026 names (see SPEC.md). Metadata only.
     var startingLife: Int = 40
 }
 

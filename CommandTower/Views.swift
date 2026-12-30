@@ -68,6 +68,13 @@ struct PodSetupView: View {
                 ForEach($players) { $p in
                     TextField("Player name", text: $p.name)
                     TextField("Commander", text: $p.commander)
+                    Picker("Bracket", selection: $p.bracket) {
+                        Text("1 · Exhibition").tag(1)
+                        Text("2 · Battlecruiser").tag(2)
+                        Text("3 · Clash").tag(3)
+                        Text("4 · High-Power").tag(4)
+                        Text("5 · Unlimited").tag(5)
+                    }
                 }
                 .onDelete { players.remove(atOffsets: $0) }
                 Button("Add player") {
@@ -79,7 +86,10 @@ struct PodSetupView: View {
             }
             Section {
                 Button("Start Game") {
-                    let pod = players.filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
+                    // resolve names against the roster → stable identities
+                    let pod = players
+                        .filter { !$0.name.trimmingCharacters(in: .whitespaces).isEmpty }
+                        .map { store.resolvePlayer(name: $0.name, commander: $0.commander, bracket: $0.bracket) }
                     onGo(pod)
                 }
                 .disabled(namedCount < 2)
@@ -225,26 +235,40 @@ struct EndSweepView: View {
 // MARK: - Leaderboard
 struct LeaderboardView: View {
     @EnvironmentObject var store: MatchStore
-    @State private var showCommanders = false
+    enum Board: String, CaseIterable { case players = "Players", decks = "Decks", commanders = "Commanders" }
+    @State private var board: Board = .players
 
     var body: some View {
         let standings = ELO.standings(from: store.matches)
         List {
-            Toggle("Per commander", isOn: $showCommanders)
-            if showCommanders {
-                ForEach(standings.commanders) { c in
-                    HStack {
-                        Text(c.commander)
-                        Spacer()
-                        Text("ELO \(Int(c.elo.rounded())) · \(c.wins)/\(c.games)")
-                    }
-                }
-            } else {
+            Picker("Board", selection: $board) {
+                ForEach(Board.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }
+            .pickerStyle(.segmented)
+
+            switch board {
+            case .players:
                 ForEach(standings.players) { p in
                     HStack {
                         Text(p.name ?? "?")
                         Spacer()
-                        Text("ELO \(Int(p.elo.rounded())) · \(p.wins)/\(p.games)")
+                        Text("ELO \(Int(p.elo.rounded())) · \(p.wins)W-\(p.games - p.wins)L (\(p.games))")
+                    }
+                }
+            case .decks:
+                ForEach(standings.decks) { d in
+                    HStack {
+                        Text(d.label)
+                        Spacer()
+                        Text("ELO \(Int(d.elo.rounded())) · \(d.wins)W-\(d.games - d.wins)L")
+                    }
+                }
+            case .commanders:
+                ForEach(standings.commanders) { c in
+                    HStack {
+                        Text(c.commander)
+                        Spacer()
+                        Text("avg \(Int(c.elo.rounded())) · \(c.wins)W-\(c.games - c.wins)L")
                     }
                 }
             }
