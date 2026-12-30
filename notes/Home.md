@@ -1,6 +1,8 @@
 # 🏰 Command Tower — Home
 
 > Unofficial fan project — not affiliated with Wizards of the Coast.
+>
+> *Sync test — if you can read this line, the vault sync is working end-to-end. (ace, Dec 30)*
 
 The dashboard for the Commander life tracker + auto match-logger project.
 
