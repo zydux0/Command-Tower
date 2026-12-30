@@ -32,7 +32,7 @@
 - User: create empty GitHub repo (no README), then either connect github via connectors or hand ace a PAT ("repo" scope).
   - DONE: repo live at https://github.com/zydux0/Command-Tower — first push complete (notes/ + record history), ace authorized and pushes as he goes. User should clone it (GitHub Desktop or `git clone`) and open the folder as Obsidian vault.
 - User: install Xcode.
-- Obsidian: default plan is notes/ folder as the vault (clone repo, open folder in Obsidian, git handles sync); pending user confirmation or a shared personal vault location.
+- DONE: vault ready — Home.md dashboard (wikilinks to SPEC/SCREEN-FLOW/BACKLOG/RECORD) + Obsidian workspace .gitignore pushed (4d026d7). User can open notes/ as vault after cloning.
 - Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
 - Repo now canonical for the record: notes/RECORD.md. Hailey keeps a parallel copy (record.md) and ace flags any edits.
 
