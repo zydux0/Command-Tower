@@ -42,3 +42,6 @@
 - 2026-12-30: record lives in repo notes/; repo is canonical, parallel local copy maintained.
 - 2026-12-30: obsidian-as-notes-folder proposed as default (git sync), pending user confirmation.
 - 2026-12-30: rejected alternate plan (separate obsidian-vault + mtg-pod-tracker repos, PAT pasted in chat) — one repo (Command-Tower) is canonical; no tokens ever typed in the thread; ace adds Home.md dashboard note with wikilinks; sync rhythm = pull before editing, commit+push after. Hailey confirmed no need for separate GitHub credentials (pushes fine via shared checkout).
+
+## Pitfalls
+- 2026-12-30, first sync collision: Obsidian editor churn on notes/Home.md blocked a pull ("local changes would be overwritten by merge"). Fix: if edit intentional → commit all, then pull; if not → discard (`git checkout -- notes/Home.md` in terminal, or plugin command "Discard all changes" — nukes ALL uncommitted changes, use only when nothing of value is uncommitted) then pull. If churn recurs on every startup, investigate whether the plugin/Obsidian is touching files on open.
