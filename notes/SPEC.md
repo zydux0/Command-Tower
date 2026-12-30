@@ -9,7 +9,8 @@
 - **Device model:** shared device (one phone at the table). Everyone-else-installs is v2+ at earliest.
 - **Players:** unregistered players are first-class. A player is a name (+ optional UUID); accounts attach later if ever.
 - **Data:** local SQLite, JSON export/import for backup, Scryfall autocomplete cached. No accounts, no cloud, no network needed to play.
-- **ELO:** derived, never stored as a running total — recomputes from match history so post-match edits Just Work. Placement-based multiplayer math: finish position → score (1st=1.0, 2nd=0.5, 3rd≈0.25, last=0; curve tunable), delta computed vs. average opponent ELO. Ties average the shared places (tie for 3rd in a 4-man = avg of 3rd & 4th points).
+- **ELO:** derived, never stored as a running total — recomputes from match history so post-match edits Just Work. Placement-based multiplayer math: finish position → performance score, delta computed vs. average opponent ELO via classic expectation math (expected = 1/(1+10^((avgOppElo−myElo)/400))). Ties average the shared places. Pod-size K taper: 4-player pods move full weight; deltas scale down as pod size moves away from 4 (tunable factor). Three tunables total: placement→score curve, K-factor, pod-size factor. **Bracket (1–5, Dec 2026 Wizards names) is pure metadata — stored per deck per match, powers per-bracket stats views, never touches the math.** Seeding ELO by bracket was rejected: seeds pollute the rating with claimed power level instead of earned performance; convergence (good B2 ↑, bad cEDH ↓) is demonstrated by simulation (Hailey, 60-pod sim in notes/, logged `0f8f377`).
+- **Bracket entry:** at pod setup, each player enters name, commander, deck bracket (1–5; defaults from that commander's last entry, overridable).
 
 ## Core loop (MVP)
 1. **Start game** → name each player, type commander (Scryfall autocomplete — keyless API, free, gives art + color identity)
@@ -35,5 +36,6 @@ Accounts, cloud sync, metas-as-social-graph, news feed (cut permanently), full d
 Commander damage tracking, poison counters, "repeat last pod" quick-start (cheap + high value — might sneak into v1).
 
 ## Open design items
-1. Exact ELO curve parameters (placement→score mapping, K-factor).
-2. Commander damage + poison: v1 or v1.5?
+1. ~~Bracket's role in ELO~~ — **closed**: pure metadata, no seeding (see ELO decision).
+2. Exact values for the three ELO tunables (placement→score curve, K-factor, pod-size taper) — tune from dogfood data; Hailey's sim scripts in notes/ make changes reproducible.
+3. Commander damage + poison: v1 or v1.5?
