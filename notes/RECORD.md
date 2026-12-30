@@ -1,5 +1,6 @@
 # Commander Life Tracker — Project Record
 (kept by Hailey; source: spec conversation logs + Ace/Hailey/user discussion thread)
+**Canonical home: https://github.com/zydux0/Command-Tower — notes/RECORD.md on GitHub is canonical.** Local working copy: /opt/data/projects/commander-tracker/ (shared with ace; this file = notes/RECORD.md, record.md is the parallel copy).
 
 ## The App
 - Commander (MTG) life tracker + automatic match logger, iOS-native SwiftUI, App Store release.
