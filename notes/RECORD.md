@@ -25,9 +25,15 @@
 - Division of labor: user = decisions + game-night testing + taste; ace = writes the code; user learns Swift by osmosis from review.
 
 ## Status / Open Items
-- Next: user creates the GitHub repo, installs Xcode; ace starts screen-flow sketch + spike in parallel.
-- Record file to move into repo as notes/ once repo exists.
+- DONE: screen-flow sketch (notes/SCREEN-FLOW.md) — design phase wrapped; next code is the spike.
+- User: create empty GitHub repo `commander-tracker` (no README), then either connect github via connectors or hand ace a PAT ("repo" scope).
+- User: install Xcode.
+- Obsidian: default plan is notes/ folder as the vault (clone repo, open folder in Obsidian, git handles sync); pending user confirmation or a shared personal vault location.
+- Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
+- Repo now canonical for the record: notes/RECORD.md. Hailey keeps a parallel copy (record.md) and ace flags any edits.
 
 ## Decisions Log
 (append as decisions get made)
-
+- 2026-12-30: tooling list adopted (see Tooling).
+- 2026-12-30: record lives in repo notes/; repo is canonical, parallel local copy maintained.
+- 2026-12-30: obsidian-as-notes-folder proposed as default (git sync), pending user confirmation.
