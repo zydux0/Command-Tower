@@ -76,3 +76,9 @@
 - User vision (v2, recorded): in-app profiles → make/join a "gathering" via code → late-joining usuals claim the player row their history was recorded under, or gathering owner admin-links profiles. Guildpack pain points driving it: players have only total wins/games (no rating), and no player separation under one big "opponents" pool (same commander ≠ same player).
 - Scope guardrail (ace, agreed): gatherings/membership/cloud = v2, cut from spike. v1 entities shaped so v2 is additive.
 - Engine work list final: roster-backed players, bracket metadata, pair-keyed deck ratings, pod-size taper, player stats fields — all with tests.
+
+## Engine pass landed (2026-12-30, ace, 10a242a)
+- All thread decisions now in code: roster identity (case-insensitive name resolution; kills fresh-UUID-every-game bug), bracket metadata picker (Dec 2026 names, per deck per match, test proves bracket never moves math), deck ELO pair-keyed (player,commander) with commander board as labeled pilot-average, pod-size K taper (K=32 + sim taper table as constants in ELO.swift), leaderboard 3 tabs (players with games+W/L / decks / commanders).
+- Tests/CommandTowerTests.swift: 11 tests pinning contested decisions (place math, tie-group lock, revive, KO, sweep, taper damping, pair-keying, player accumulation, bracket-neutrality).
+- STATUS: all authored, NONE executed — mac still the first runtime. First mac session order: Cmd+U (tests, green diamonds) BEFORE Cmd+R (app). SETUP.md has new step 5 for the test bundle.
+- Pre-mac work queue: CLEAR. User confirmed v1 scope = baseline parity with existing life/stat trackers; accounts/groups/cloud firmly v2.
