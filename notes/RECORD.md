@@ -31,7 +31,7 @@
 - Constraint: ace's container is linux, no Xcode — cannot compile/run iOS code. User is the build-and-run loop from day one; first session = open project, hit run, report breakage. Expect first-run friction (device trust prompts).
 - User: create empty GitHub repo (no README), then either connect github via connectors or hand ace a PAT ("repo" scope).
   - DONE: repo live at https://github.com/zydux0/Command-Tower — first push complete (notes/ + record history), ace authorized and pushes as he goes. User should clone it (GitHub Desktop or `git clone`) and open the folder as Obsidian vault.
-- User: install Xcode.
+- User setup checklist: Xcode installed · repo cloned (GitHub Desktop / git clone / Obsidian Git plugin) · notes/ opened as Obsidian vault · Obsidian Git plugin configured: pull-on-open ON, auto-push OFF (manual commit/push only — auto-push collides with ace/hailey edits). Plugin needs desktop git; on iOS it's fussy — desktop-only sync is acceptable.
 - DONE: vault ready — Home.md dashboard (wikilinks to SPEC/SCREEN-FLOW/BACKLOG/RECORD) + Obsidian workspace .gitignore pushed (4d026d7). User can open notes/ as vault after cloning.
 - Open design items (from SPEC): exact ELO curve parameters (placement→score mapping, K-factor); commander damage + poison — v1 or v1.5?
 - Repo now canonical for the record: notes/RECORD.md. Hailey keeps a parallel copy (record.md) and ace flags any edits.
