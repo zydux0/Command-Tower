@@ -37,5 +37,5 @@ Commander damage tracking, poison counters, "repeat last pod" quick-start (cheap
 
 ## Open design items
 1. ~~Bracket's role in ELO~~ — **closed**: pure metadata, no seeding (see ELO decision).
-2. Exact values for the three ELO tunables (placement→score curve, K-factor, pod-size taper) — tune from dogfood data; Hailey's sim scripts in notes/ make changes reproducible.
+2. Exact values for the three ELO tunables (placement→score curve, K-factor, pod-size taper) — tune from dogfood data; Hailey's sim scripts in notes/ make changes reproducible. Starting values from Hailey's sims (v1 defaults, subject to dogfood tuning): K = 32; pod-size taper = 4p:1.0, 3p/5p:0.85, 2p/6p:0.7, 1p/7p+:0.55; new decks start at 1000 flat.
 3. Commander damage + poison: v1 or v1.5?
