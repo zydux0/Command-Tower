@@ -63,3 +63,10 @@
 - DECISION: bracket does NOT touch ELO. Bracket = pure metadata picked at pod setup, stored per deck per match, powers stats views (per-bracket leaderboards, win-rate by bracket). User's reasoning: seeded ELO recreates the bracket system — "1300" should mean performing, not "started high and tread water"; bad cEDH should sit with bad B2, good B2 with good cEDH.
 - Final ELO design: classic expectation math + tie-averaging + pod-size K taper (4p=1.0, ~0.85/step, 2p≈0.7). Three tunables, no bracket logic. Mixed-bracket convergence comes free from ELO gaps.
 - Hailey sim #2 (notes/elo_sim2.py, all decks seeded 1000, deliberately mis-declared brackets, 60 pods): final ELO tracked TRUE skill not declared bracket — great-pilot B2 → 1356, sneaky-good B1 → 1348, bad cEDH → 594. Convergence confirmed; user's scenario works as described.
+
+## Ratings & identity — decisions (2026-12-30)
+- DECISION: both ratings ship — player ELO (primary leaderboard, social engine, fastest-converging number since it sees every pod) + deck ELO. Commander view = aggregate stat, not a rating.
+- DECISION: deck ELO keyed to (player, commander) pair, NOT commander string — ace's spike originally keyed by commander string (shared-rating trap: one player's bad run drags everyone's same-commander rating); fixed in `2d28ad6`. "My Krenko is 1300" matches how people talk.
+- DECISION: player identity needs a roster — spike minted fresh player IDs every game (ratings would never converge; keying by raw name splits "drew"/"Drew"). Pod setup must resolve typed names against stored roster; natural home for "repeat last pod" feature. Stable internal ID once rostered; names become labels (renames don't break ratings).
+- Engine + model work list (ace, next): pod-size K taper, bracket metadata on deck entry, pair-keyed deck ratings, roster-backed player identity — each pinned by tests.
+- Player ELO stays clean 1000 start, no bracket seeding (per ELO decision above).
