@@ -41,6 +41,7 @@
 - DONE: vault ready — Home.md dashboard (wikilinks to SPEC/SCREEN-FLOW/BACKLOG/RECORD) + Obsidian workspace .gitignore pushed (4d026d7). Vault = repo root (see checklist).
 - DONE: full sync pipeline confirmed working user-side (test #2, ddde2b8). User's rhythm: if GitHub Desktop asks for a summary → local uncommitted edits exist → commit (one-liner), push, then pull; otherwise fetch/pull freely.
 - Open design items (from SPEC): commander damage + poison — v1 or v1.5?; ELO design (in active discussion, see below).
+- PRE-SHIP: WotC FCP review of card-art usage (dimmed Scryfall art behind player cards) — fine for non-commercial fan content, but App Store release + any future monetization (paid features, cloud subs, ads) can cross into commercial IP use. Color-identity stripe is the safer half and works standalone. Revisit when card art/themes get implemented.
 - ELO design discussion (2026-12-30, user + ace + hailey):
   - Bracket picker at match start (1–5, Dec-14 WotC names: Battlecruiser/Clash/High-Power/Unlimited, cEDH=5); defaults from commander's last entry, overridable.
   - Classic expected-score math covers "upset = big gain" for free.
