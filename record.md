@@ -41,3 +41,4 @@
 - 2026-12-30: tooling list adopted (see Tooling).
 - 2026-12-30: record lives in repo notes/; repo is canonical, parallel local copy maintained.
 - 2026-12-30: obsidian-as-notes-folder proposed as default (git sync), pending user confirmation.
+- 2026-12-30: rejected alternate plan (separate obsidian-vault + mtg-pod-tracker repos, PAT pasted in chat) — one repo (Command-Tower) is canonical; no tokens ever typed in the thread; ace adds Home.md dashboard note with wikilinks; sync rhythm = pull before editing, commit+push after. Hailey confirmed no need for separate GitHub credentials (pushes fine via shared checkout).
